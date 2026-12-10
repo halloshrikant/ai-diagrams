@@ -1,15 +1,10 @@
-# CA Architecture Diagrams
+# Colleague Assist architecture diagrams
 
-Architect-owned design sources and catalog for Colleague Assist. This repository includes **illustrative samples** based on the user's descriptions to validate the lookup workflow; they are not approved or verified production designs.
+Architect-owned design sources, metadata, and catalog for Colleague Assist. Sample files are proposed/illustrative, not approved production architecture.
 
-- `catalog/diagrams.yaml`: patterns, diagrams, owners/status, aliases, and exact file paths.
-- `AGENTS.md`: exact selection and source integrity rules.
+- `CLAUDE.md`: Claude Code source-specific selection and fidelity guidance. The user-facing workspace instructs Claude to fetch it through GitHub MCP; remote files are not automatically loaded.
+- `catalog/diagrams.yaml`: pattern/view IDs, titles, status, owners, paths, and aliases.
 - `specs/diagram-record.md`: fixed sidecar format.
-- `diagrams/colleague-assist/`: sample Mermaid and draw.io sources.
+- `diagrams/colleague-assist/`: sample Mermaid/draw.io sources.
 
-## Pattern index
-
-- `PAT-006` — three distinct external-agent design views: steering agent, intent resolver, cross-agent orchestration. No DFCX is shown in Pattern 6.
-- `PAT-005` — two DFCX agent-playbook views: DFCX calling an HR playbook within DFCX; DFCX calling an external AI-platform agent through deterministic, manually selected UI routing.
-
-Use a diagram ID or unique view name to select one view. A pattern-only request is ambiguous because both patterns have multiple diagrams.
+Use an exact view ID/name when possible. Pattern 5 and Pattern 6 contain multiple views, so a pattern-only request requires clarification.
