@@ -1,0 +1,6 @@
+flowchart LR
+    User[User] --> DFCX[DFCX agent playbook]
+    DFCX --> HR[HR agent playbook within DFCX]
+    HR --> DFCX
+    DFCX --> Answer[Response to user]
+    Answer --> User

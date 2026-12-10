@@ -1,0 +1,8 @@
+flowchart LR
+    User[User] --> UI[UI: manually select agent]
+    UI --> DFCX[DFCX agent playbook]
+    DFCX -->|deterministic route from selection| Platform[Other AI platform]
+    Platform --> Agent[Selected external agent]
+    Agent --> DFCX
+    DFCX --> Answer[Response to user]
+    Answer --> User

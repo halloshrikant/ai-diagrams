@@ -1,0 +1,10 @@
+flowchart LR
+    User[User] --> Steering[Steering agent]
+    Steering --> HR[HR agent — external]
+    Steering --> Legal[Legal agent — external]
+    Steering --> Location[Location Strategy agent — external]
+    HR --> Response[Response]
+    Legal --> Response
+    Location --> Response
+    Response --> User
+    Note[Pattern 6: distinct external agents; no DFCX]

@@ -1,0 +1,91 @@
+# Pattern and diagram catalog — fixed schema version 1.
+# Samples are proposed/illustrative, not validated production architecture.
+version: 1
+
+status_values: [draft, proposed, approved, superseded]
+selection_rules:
+  pattern_ids_globally_unique: true
+  diagram_ids_globally_unique: true
+  exact_diagram_id_preferred: true
+  unique_title_or_alias_may_select: true
+  pattern_with_multiple_views: ask_user_to_select_view
+  return_all_full_diagrams_for_one_view_request: false
+  selected_source_requires_adjacent_readme: true
+
+patterns:
+  - id: PAT-005
+    name: DFCX agent playbook invocation
+    description: DFCX-hosted agent playbook invokes either an HR playbook in DFCX or an external AI-platform agent selected manually in the UI.
+    trigger_words: ["pattern 5", "DFCX playbook", "HR playbook in DFCX", "manual external agent selection"]
+    status: proposed
+    designer: Alex Morgan (dummy)
+    reviewer: Jordan Lee (dummy)
+
+  - id: PAT-006
+    name: External multi-agent routing and orchestration
+    description: AI router identifies intent and coordinates distinct external agents on an AI platform; no DFCX component is included in this pattern.
+    trigger_words: ["pattern 6", "steering agent design", "intent resolver", "cross-agent orchestration"]
+    status: proposed
+    designer: Alex Morgan (dummy)
+    reviewer: Jordan Lee (dummy)
+
+diagrams:
+  - id: CA-P5-DFCX-HR
+    title: Pattern 5 — DFCX HR agent playbook
+    pattern: PAT-005
+    system: colleague-assist
+    domain: HR
+    status: proposed
+    designer: Alex Morgan (dummy)
+    reviewer: Jordan Lee (dummy)
+    file: diagrams/colleague-assist/pattern-5/CA-P5-DFCX-HR/design.drawio
+    aliases: ["DFCX calling HR agent playbook within DFCX", "HR playbook in DFCX"]
+    notes: Illustrative sample based on user description; validate exact DFCX components with architect.
+
+  - id: CA-P5-EXT-MANUAL
+    title: Pattern 5 — DFCX playbook to manually selected external agent
+    pattern: PAT-005
+    system: colleague-assist
+    domain: external-agent-integration
+    status: proposed
+    designer: Alex Morgan (dummy)
+    reviewer: Jordan Lee (dummy)
+    file: diagrams/colleague-assist/pattern-5/CA-P5-EXT-MANUAL/design.drawio
+    aliases: ["DFCX agent playbook calling external AI platform", "manual agent selection in UI", "deterministic external agent route"]
+    notes: User selects the target agent in UI; route is deterministic. Illustrative; validate interfaces with architect.
+
+  - id: CA-P6-STEERING
+    title: Pattern 6 — Steering agent design
+    pattern: PAT-006
+    system: colleague-assist
+    domain: external-agent-platform
+    status: proposed
+    designer: Alex Morgan (dummy)
+    reviewer: Jordan Lee (dummy)
+    file: diagrams/colleague-assist/pattern-6/CA-P6-STEERING/steering-agent.mmd
+    aliases: ["steering agent design", "steering agent"]
+    notes: Distinct external agents; no DFCX shown. Illustrative sample.
+
+  - id: CA-P6-INTENT
+    title: Pattern 6 — Intent resolver
+    pattern: PAT-006
+    system: colleague-assist
+    domain: external-agent-platform
+    status: proposed
+    designer: Alex Morgan (dummy)
+    reviewer: Jordan Lee (dummy)
+    file: diagrams/colleague-assist/pattern-6/CA-P6-INTENT/intent-resolver.mmd
+    aliases: ["intent resolver", "intent resolution"]
+    notes: AI router identifies intent and selects among distinct external agents. No DFCX shown. Illustrative sample.
+
+  - id: CA-P6-ORCH
+    title: Pattern 6 — Cross-agent orchestration
+    pattern: PAT-006
+    system: colleague-assist
+    domain: external-agent-platform
+    status: proposed
+    designer: Alex Morgan (dummy)
+    reviewer: Jordan Lee (dummy)
+    file: diagrams/colleague-assist/pattern-6/CA-P6-ORCH/cross-agent-orchestration.mmd
+    aliases: ["cross-agent orchestration", "agent orchestration"]
+    notes: Orchestrates distinct external agents. No DFCX shown. Illustrative sample.

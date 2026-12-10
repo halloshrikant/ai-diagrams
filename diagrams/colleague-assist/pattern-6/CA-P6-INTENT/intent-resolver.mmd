@@ -1,0 +1,12 @@
+flowchart LR
+    User[User] --> Resolver[AI intent resolver / router]
+    Resolver -->|HR intent| HR[HR agent — external]
+    Resolver -->|Legal intent| Legal[Legal agent — external]
+    Resolver -->|Location intent| Location[Location Strategy agent — external]
+    Resolver -->|unresolved intent| Clarify[Clarification]
+    HR --> Answer[Response]
+    Legal --> Answer
+    Location --> Answer
+    Clarify --> User
+    Answer --> User
+    Note[Pattern 6: distinct external agents; no DFCX]

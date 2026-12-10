@@ -1,0 +1,10 @@
+flowchart LR
+    User[User] --> Orchestrator[Cross-agent orchestrator]
+    Orchestrator --> HR[HR agent — external]
+    Orchestrator --> Legal[Legal agent — external]
+    Orchestrator --> Location[Location Strategy agent — external]
+    HR --> Composer[Response composer]
+    Legal --> Composer
+    Location --> Composer
+    Composer --> User
+    Note[Pattern 6: distinct external agents; no DFCX]
